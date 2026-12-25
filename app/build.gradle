@@ -1,2 +1,2 @@
 plugins { id 'com.android.application' version '8.7.3' }
-android { namespace 'com.thor.arquivos'; compileSdk 35; defaultConfig { applicationId 'com.thor.arquivos'; minSdk 26; targetSdk 34; versionCode 3; versionName '3.0' } }
+android { namespace 'com.thor.arquivos'; compileSdk 35; defaultConfig { applicationId 'com.thor.arquivos'; minSdk 26; targetSdk 34; versionCode 4; versionName '4.0' } }
