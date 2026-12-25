@@ -18,7 +18,7 @@ jobs:
         with:
           gradle-version: '8.9'
       - run: gradle assembleDebug
-      - run: cp app/build/outputs/apk/debug/app-debug.apk Gerenciador-Thor-v2.apk
-      - run: gh release create v2 Gerenciador-Thor-v2.apk --title "Gerenciador Thor v2" --notes "Painel de categorias" || gh release upload v2 Gerenciador-Thor-v2.apk --clobber
+      - run: cp app/build/outputs/apk/debug/app-debug.apk Gerenciador-Thor-v3.apk
+      - run: gh release create v3 Gerenciador-Thor-v3.apk --title "Gerenciador Thor v3" --notes "Ícones e topo" || gh release upload v3 Gerenciador-Thor-v3.apk --clobber
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
