@@ -1,3 +1,21 @@
 plugins { id 'com.android.application' version '8.7.3' }
-android { namespace 'com.thor.arquivos'; compileSdk 35; defaultConfig { applicationId 'com.thor.arquivos'; minSdk 26; targetSdk 34; versionCode 7; versionName '7.0' } }
+def keyPath = System.getenv('THOR_KEY_FILE')
+def keyPass = System.getenv('THOR_KEY_PASSWORD')
+android {
+ namespace 'com.thor.arquivos'
+ compileSdk 35
+ defaultConfig { applicationId 'com.thor.arquivos'; minSdk 26; targetSdk 34; versionCode 8 + (System.getenv('GITHUB_RUN_NUMBER') ?: '0').toInteger(); versionName '8.0' }
+ signingConfigs {
+ permanent {
+ if (keyPath && keyPass) {
+ storeFile = file(keyPath)
+ storePassword = keyPass
+ keyAlias = 'thor'
+ keyPassword = keyPass
+ storeType = 'PKCS12'
+ }
+ }
+ }
+ buildTypes { debug { if (keyPath && keyPass) { signingConfig = signingConfigs.permanent } } }
+}
 dependencies { implementation 'androidx.core:core:1.13.1' }
