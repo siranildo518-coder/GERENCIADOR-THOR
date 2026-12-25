@@ -27,7 +27,13 @@ jobs:
           echo "::add-mask::$KEY_PASSWORD"
           echo "THOR_KEY_PASSWORD=$KEY_PASSWORD" >> "$GITHUB_ENV"
           echo "THOR_KEY_FILE=$RUNNER_TEMP/thor.p12" >> "$GITHUB_ENV"
+      - name: Validar chave permanente
+        run: keytool -list -keystore "$THOR_KEY_FILE" -storetype PKCS12 -storepass:env THOR_KEY_PASSWORD -alias thor > /dev/null
       - run: gradle assembleDebug
+      - name: Verificar assinatura do APK
+        run: |
+          APK_SIGNER=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1)
+          "$APK_SIGNER" verify --print-certs app/build/outputs/apk/debug/app-debug.apk
       - run: cp app/build/outputs/apk/debug/app-debug.apk Gerenciador-Thor-v8.apk
       - run: gh release create v8 Gerenciador-Thor-v8.apk --title "Gerenciador Thor v8" --notes "Navegação interna" || gh release upload v8 Gerenciador-Thor-v8.apk --clobber
         env:
