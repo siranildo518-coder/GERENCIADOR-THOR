@@ -17,8 +17,18 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
+      - name: Configurar assinatura permanente
+        env:
+          THOR_SIGNING: ${{ secrets.THOR_SIGNING }}
+        run: |
+          if [ -z "$THOR_SIGNING" ]; then echo "Configure o secret THOR_SIGNING"; exit 1; fi
+          KEY_PASSWORD=$(printf '%s\n' "$THOR_SIGNING" | head -n1 | tr -d '\r')
+          printf '%s\n' "$THOR_SIGNING" | tail -n+2 | tr -d '\r\n ' | base64 -d > "$RUNNER_TEMP/thor.p12"
+          echo "::add-mask::$KEY_PASSWORD"
+          echo "THOR_KEY_PASSWORD=$KEY_PASSWORD" >> "$GITHUB_ENV"
+          echo "THOR_KEY_FILE=$RUNNER_TEMP/thor.p12" >> "$GITHUB_ENV"
       - run: gradle assembleDebug
-      - run: cp app/build/outputs/apk/debug/app-debug.apk Gerenciador-Thor-v7.apk
-      - run: gh release create v7 Gerenciador-Thor-v7.apk --title "Gerenciador Thor v7" --notes "Navegação interna" || gh release upload v7 Gerenciador-Thor-v7.apk --clobber
+      - run: cp app/build/outputs/apk/debug/app-debug.apk Gerenciador-Thor-v8.apk
+      - run: gh release create v8 Gerenciador-Thor-v8.apk --title "Gerenciador Thor v8" --notes "Navegação interna" || gh release upload v8 Gerenciador-Thor-v8.apk --clobber
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
